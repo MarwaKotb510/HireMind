@@ -1,0 +1,458 @@
+{
+  "version": "0.1",
+  "common_disclaimer": "This card describes skills and learning stages. It does not predict job availability, salary, or hiring time. Time ranges are rough team estimates, not promises.",
+  "review_status": "DRAFT: team must check each card against its sources and then fill last_reviewed in sources_registry.csv",
+  "tracks": [
+    {
+      "id": "FE",
+      "name_en": "Frontend Development",
+      "name_ar": "تطوير واجهات المواقع (Frontend)",
+      "summary_en": "Builds the parts of websites and apps that people see and click.",
+      "summary_ar": "بتبني الجزء اللي المستخدم بيشوفه ويتفاعل معاه في المواقع والتطبيقات.",
+      "daily_work": [
+        "Turn designs into web pages",
+        "Make pages work on phones and computers",
+        "Fix visual and behavior bugs",
+        "Connect pages to data from servers"
+      ],
+      "entry_requirements": [
+        "HTML and CSS",
+        "JavaScript basics",
+        "Git basics",
+        "Ability to debug in the browser"
+      ],
+      "learning_stages": [
+        "Stage 1: HTML and CSS, simple static pages",
+        "Stage 2: JavaScript and the DOM, small interactive pages",
+        "Stage 3: Git, responsive design, accessibility basics",
+        "Stage 4: one framework such as React, calling an API, a small portfolio"
+      ],
+      "tools": [
+        "Browser developer tools",
+        "VS Code",
+        "Git"
+      ],
+      "fits_interests": [
+        "Seeing visual results quickly",
+        "Building things people use",
+        "Design details"
+      ],
+      "skill_category_fit": {
+        "C5": "high",
+        "C4": "medium",
+        "C2": "medium"
+      },
+      "workload_level": "medium",
+      "cost_note": "Most beginner resources are free.",
+      "rough_estimate": "Stages 1 to 3 often take several months at 5 to 8 hours per week. Varies widely. Not a promise.",
+      "caveats": [
+        "Frameworks change quickly, so check resource dates",
+        "Employers often look at small projects, which this card does not guarantee"
+      ],
+      "onet_titles": [
+        "Web Developers (15-1254.00)",
+        "Web and Digital Interface Designers (15-1255.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S03"
+      ]
+    },
+    {
+      "id": "BE",
+      "name_en": "Backend Development",
+      "name_ar": "تطوير الـ Backend (منطق السيرفر وقواعد البيانات)",
+      "summary_en": "Builds the server side: logic, databases, and APIs behind an app.",
+      "summary_ar": "بتبني الجزء اللي ورا التطبيق: المنطق وقواعد البيانات والـ APIs.",
+      "daily_work": [
+        "Write server code and APIs",
+        "Design and query databases",
+        "Fix bugs and handle errors",
+        "Write tests for the code"
+      ],
+      "entry_requirements": [
+        "One programming language such as Python, Java, or JavaScript",
+        "SQL basics",
+        "How HTTP and REST APIs work",
+        "Git basics"
+      ],
+      "learning_stages": [
+        "Stage 1: one language and basic problem solving",
+        "Stage 2: SQL and a database",
+        "Stage 3: build a simple REST API with authentication basics",
+        "Stage 4: tests, a small deployed project, a portfolio"
+      ],
+      "tools": [
+        "Python or Java or Node.js",
+        "A relational database",
+        "Git",
+        "Postman or similar"
+      ],
+      "fits_interests": [
+        "Logic puzzles",
+        "Understanding how systems work",
+        "Working with data behind the scenes"
+      ],
+      "skill_category_fit": {
+        "C4": "high",
+        "C1": "medium",
+        "C5": "medium"
+      },
+      "workload_level": "medium-high",
+      "cost_note": "Most beginner resources are free.",
+      "rough_estimate": "Stages 1 to 3 often take several months to a year at 8 to 10 hours per week. Varies widely. Not a promise.",
+      "caveats": [
+        "Needs steady practice in programming",
+        "Many resources assume prior coding"
+      ],
+      "onet_titles": [
+        "Software Developers (15-1252.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S07"
+      ]
+    },
+    {
+      "id": "DA",
+      "name_en": "Data Analysis",
+      "name_ar": "تحليل البيانات (Data Analysis)",
+      "summary_en": "Collects, cleans, and explains data to help people make decisions.",
+      "summary_ar": "بتجمّع البيانات وتنضفها وتشرحها عشان الناس تاخد قرارات.",
+      "daily_work": [
+        "Clean and prepare data",
+        "Write SQL queries",
+        "Build charts and dashboards",
+        "Explain findings to non-technical people"
+      ],
+      "entry_requirements": [
+        "Excel or Google Sheets",
+        "SQL basics",
+        "Basic statistics",
+        "A visualization or BI tool",
+        "Python with pandas is common but can come later"
+      ],
+      "learning_stages": [
+        "Stage 1: advanced Excel and basic statistics",
+        "Stage 2: SQL",
+        "Stage 3: a BI tool or Python with pandas, one dashboard project",
+        "Stage 4: two or three portfolio projects on public datasets"
+      ],
+      "tools": [
+        "Excel",
+        "SQL",
+        "Power BI or Tableau or Looker Studio",
+        "Python and pandas"
+      ],
+      "fits_interests": [
+        "Finding patterns in numbers",
+        "Explaining results clearly",
+        "Practical business questions"
+      ],
+      "skill_category_fit": {
+        "C1": "high",
+        "C2": "high",
+        "C5": "medium",
+        "C3": "medium"
+      },
+      "workload_level": "medium",
+      "cost_note": "Most beginner resources are free. Some certificates cost money but are optional.",
+      "rough_estimate": "Stages 1 to 3 often take a few months at 8 hours per week for someone who already uses Excel. Varies widely. Not a promise.",
+      "caveats": [
+        "Daily Excel use is a possible starting point, not proof of data analysis skill",
+        "Check how current any tool course is"
+      ],
+      "onet_titles": [
+        "Business Intelligence Analysts (15-2051.01)",
+        "Data Scientists (15-2051.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "id": "DS",
+      "name_en": "Data Science / AI-ML",
+      "name_ar": "علم البيانات والذكاء الاصطناعي (Data Science / AI-ML)",
+      "summary_en": "Uses statistics and programming to build models that predict or classify.",
+      "summary_ar": "بتستخدم الإحصاء والبرمجة عشان تبني نماذج تتنبأ أو تصنّف.",
+      "daily_work": [
+        "Prepare and explore data",
+        "Train and test models",
+        "Evaluate results honestly",
+        "Explain model limits to others"
+      ],
+      "entry_requirements": [
+        "Python",
+        "Statistics and probability basics",
+        "Linear algebra and calculus basics",
+        "Data handling with pandas",
+        "SQL basics"
+      ],
+      "learning_stages": [
+        "Stage 1: Python and data handling",
+        "Stage 2: statistics and probability",
+        "Stage 3: core machine learning concepts and a first model",
+        "Stage 4: projects with real public datasets and clear evaluation"
+      ],
+      "tools": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "Jupyter notebooks"
+      ],
+      "fits_interests": [
+        "Math and statistics",
+        "Experimenting with ideas",
+        "Research-style work"
+      ],
+      "skill_category_fit": {
+        "C1": "high",
+        "C4": "medium"
+      },
+      "workload_level": "high",
+      "cost_note": "Strong free resources exist. Compute can be free in notebook platforms.",
+      "rough_estimate": "Reaching a first model often takes many months at 10 or more hours per week. Varies widely. Not a promise.",
+      "caveats": [
+        "Math demand is higher than most other tracks",
+        "Many learners start with Data Analysis or programming first, but that is a choice, not a rule"
+      ],
+      "onet_titles": [
+        "Data Scientists (15-2051.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S04"
+      ]
+    },
+    {
+      "id": "QA",
+      "name_en": "QA / Testing",
+      "name_ar": "اختبار البرمجيات (QA / Testing)",
+      "summary_en": "Checks that software works and reports problems before users find them.",
+      "summary_ar": "بتتأكد إن البرنامج شغال صح وبتبلّغ عن المشاكل قبل ما المستخدمين يلاقوها.",
+      "daily_work": [
+        "Write and run test cases",
+        "Report bugs clearly",
+        "Test features after each change",
+        "Later: automate repeated tests"
+      ],
+      "entry_requirements": [
+        "Testing basics and terms",
+        "Writing clear bug reports",
+        "Basic SQL helps",
+        "Basic scripting for automation later"
+      ],
+      "learning_stages": [
+        "Stage 1: testing fundamentals and bug reporting",
+        "Stage 2: write test cases for a real app",
+        "Stage 3: API testing and basic SQL",
+        "Stage 4: first automated tests with a scripting language"
+      ],
+      "tools": [
+        "A bug tracker",
+        "Postman",
+        "Browser developer tools",
+        "A test automation library later"
+      ],
+      "fits_interests": [
+        "Finding what breaks",
+        "Careful checking",
+        "Clear writing"
+      ],
+      "skill_category_fit": {
+        "C5": "high",
+        "C2": "high",
+        "C4": "medium",
+        "C3": "medium"
+      },
+      "workload_level": "medium",
+      "cost_note": "Many fundamentals resources are free.",
+      "rough_estimate": "Stages 1 to 3 often take a few months at 5 to 8 hours per week. Varies widely. Not a promise.",
+      "caveats": [
+        "Manual testing roles can differ a lot between companies",
+        "Automation needs programming skills"
+      ],
+      "onet_titles": [
+        "Software Quality Assurance Analysts and Testers (15-1253.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S06"
+      ]
+    },
+    {
+      "id": "SEC",
+      "name_en": "Cybersecurity",
+      "name_ar": "الأمن السيبراني (Cybersecurity)",
+      "summary_en": "Protects systems and data by finding and fixing weaknesses.",
+      "summary_ar": "بتحمي الأنظمة والبيانات عن طريق اكتشاف نقاط الضعف وإصلاحها.",
+      "daily_work": [
+        "Monitor systems for suspicious activity",
+        "Review configurations",
+        "Investigate incidents",
+        "Write findings and recommendations"
+      ],
+      "entry_requirements": [
+        "Networking basics",
+        "Linux command line",
+        "Understanding of common web risks",
+        "Scripting basics"
+      ],
+      "learning_stages": [
+        "Stage 1: networking and Linux basics",
+        "Stage 2: security fundamentals and common web risks",
+        "Stage 3: hands-on practice in legal practice labs",
+        "Stage 4: choose a direction such as defense or testing, with a write-up portfolio"
+      ],
+      "tools": [
+        "Linux",
+        "Network analysis tools",
+        "Practice labs",
+        "Python or Bash"
+      ],
+      "fits_interests": [
+        "Investigating how things fail",
+        "Careful reasoning",
+        "Long-term learning"
+      ],
+      "skill_category_fit": {
+        "C4": "high",
+        "C5": "high",
+        "C2": "medium"
+      },
+      "workload_level": "high",
+      "cost_note": "Many practice labs are free. Some platforms and certificates are paid.",
+      "rough_estimate": "Reaching stage 3 often takes many months at 8 to 12 hours per week. Varies widely. Not a promise.",
+      "caveats": [
+        "Practice only on legal lab targets",
+        "Entry paths differ between defensive and testing roles"
+      ],
+      "onet_titles": [
+        "Information Security Analysts (15-1212.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "DEVOPS",
+      "name_en": "DevOps / Cloud",
+      "name_ar": "DevOps والحوسبة السحابية (DevOps / Cloud)",
+      "summary_en": "Automates how software is built, tested, deployed, and run.",
+      "summary_ar": "بتأتمت طريقة بناء البرامج واختبارها ونشرها وتشغيلها.",
+      "daily_work": [
+        "Build deployment pipelines",
+        "Manage servers and cloud services",
+        "Monitor systems",
+        "Fix failed builds and outages"
+      ],
+      "entry_requirements": [
+        "Linux command line",
+        "Networking basics",
+        "Git",
+        "Scripting",
+        "Containers such as Docker",
+        "One cloud platform basics"
+      ],
+      "learning_stages": [
+        "Stage 1: Linux, networking, and Git",
+        "Stage 2: scripting and Docker",
+        "Stage 3: CI/CD pipeline for a small project",
+        "Stage 4: one cloud platform and infrastructure as code basics"
+      ],
+      "tools": [
+        "Linux",
+        "Docker",
+        "A CI/CD service",
+        "A cloud platform free tier"
+      ],
+      "fits_interests": [
+        "Automating repeated work",
+        "Systems and infrastructure",
+        "Troubleshooting"
+      ],
+      "skill_category_fit": {
+        "C4": "high",
+        "C3": "medium"
+      },
+      "workload_level": "high",
+      "cost_note": "Cloud free tiers exist but may need a payment card. Check before the user signs up.",
+      "rough_estimate": "Reaching stage 3 often takes many months at 8 to 12 hours per week. Varies widely. Not a promise.",
+      "caveats": [
+        "Cloud free tiers can cost money if misused",
+        "Many people find it easier after some programming or IT experience, but that is not required"
+      ],
+      "onet_titles": [
+        "Network and Computer Systems Administrators (15-1244.00)",
+        "Software Developers (15-1252.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "UX",
+      "name_en": "UI/UX Design",
+      "name_ar": "تصميم تجربة وواجهة المستخدم (UI/UX)",
+      "summary_en": "Researches users and designs screens and flows that are easy to use.",
+      "summary_ar": "بتدرس المستخدمين وتصمم الشاشات والمسارات اللي تبقى سهلة الاستخدام.",
+      "daily_work": [
+        "Talk to users and study their needs",
+        "Sketch and prototype screens",
+        "Test designs with users",
+        "Explain design decisions to a team"
+      ],
+      "entry_requirements": [
+        "Design basics: layout, color, type",
+        "User research methods",
+        "A prototyping tool such as Figma",
+        "Accessibility basics"
+      ],
+      "learning_stages": [
+        "Stage 1: design fundamentals and accessibility basics",
+        "Stage 2: user research and flows",
+        "Stage 3: Figma wireframes and prototypes",
+        "Stage 4: one or two case studies with user testing"
+      ],
+      "tools": [
+        "Figma",
+        "Whiteboard or paper sketches",
+        "User testing notes"
+      ],
+      "fits_interests": [
+        "Understanding people",
+        "Visual thinking",
+        "Clear explanations"
+      ],
+      "skill_category_fit": {
+        "C2": "high",
+        "C5": "medium",
+        "C4": "medium"
+      },
+      "workload_level": "medium",
+      "cost_note": "Figma has a free plan. Many courses are paid, but free options exist.",
+      "rough_estimate": "Stages 1 to 3 often take a few months at 5 to 8 hours per week. Varies widely. Not a promise.",
+      "caveats": [
+        "Case studies matter, so projects take time",
+        "Many courses are paid, check price first"
+      ],
+      "onet_titles": [
+        "Web and Digital Interface Designers (15-1255.00)"
+      ],
+      "source_ids": [
+        "S01",
+        "S08"
+      ]
+    }
+  ]
+}

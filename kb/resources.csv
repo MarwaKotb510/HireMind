@@ -1,0 +1,25 @@
+resource_id,title,url,provider_source_id,tracks,level,language,cost_type,cost_note,price_egp_checked,evidence_level
+R01,freeCodeCamp Responsive Web Design,https://www.freecodecamp.org,S03,FE,beginner,en,free,,,provider_page_or_secondary
+R02,freeCodeCamp Back End and APIs,https://www.freecodecamp.org,S03,BE,intermediate,en,free,,,provider_page_or_secondary
+R03,freeCodeCamp Data Analysis with Python,https://www.freecodecamp.org,S03,DA|DS,intermediate,en,free,,,provider_page_or_secondary
+R04,Kaggle Learn: Python,https://www.kaggle.com/learn,S04,DA|DS|BE,beginner,en,free,,,provider_page_or_secondary
+R05,Kaggle Learn: Pandas,https://www.kaggle.com/learn,S04,DA|DS,beginner,en,free,,,provider_page_or_secondary
+R06,Kaggle Learn: Intro to SQL,https://www.kaggle.com/learn,S04,DA|DS|BE|QA,beginner,en,free,,,provider_page_or_secondary
+R07,Kaggle Learn: Data Visualization,https://www.kaggle.com/learn,S04,DA,beginner,en,free,,,provider_page_or_secondary
+R08,Kaggle Learn: Intro to Machine Learning,https://www.kaggle.com/learn,S04,DS,intermediate,en,free,,,provider_page_or_secondary
+R09,Microsoft Learn: data analysis paths,https://learn.microsoft.com,S05,DA,beginner,en,free,Learning content free; labs may cost,,provider_page_or_secondary
+R10,Microsoft Learn: Power BI basics,https://learn.microsoft.com,S05,DA,beginner,en,free,Learning content free; labs may cost,,provider_page_or_secondary
+R11,Microsoft Learn: Azure fundamentals,https://learn.microsoft.com,S05,DEVOPS,beginner,en,free,Learning content free; labs and exams may cost,,provider_page_or_secondary
+R12,Microsoft Learn: Security fundamentals,https://learn.microsoft.com,S05,SEC,beginner,en,free,Learning content free; labs and exams may cost,,provider_page_or_secondary
+R13,ISTQB Foundation Level syllabus,https://www.istqb.org,S06,QA,beginner,en,free_syllabus_only,Syllabus PDF free; exam is paid,,provider_page_or_secondary
+R14,OWASP Top 10 overview,https://owasp.org/www-project-top-ten/,S02,SEC,beginner,en,free,,,provider_page_or_secondary
+R15,Linux Journey,https://linuxjourney.com,S07,SEC|DEVOPS|BE,beginner,en,free,,,provider_page_or_secondary
+R16,Figma Design for beginners (Figma Learn),https://help.figma.com,S08,UX,beginner,en,free_plan_limits,Starter plan: 3 design files and 3 FigJam files,,provider_page_or_secondary
+R17,Edraak CS50x: Introduction to Computer Science (Arabic platform),https://edraak.org/en/partner/CS50,S11,FE|BE|DS|SEC,beginner,ar,free,Team must confirm on the course page: course language and that it is currently open,,provider_page_or_secondary
+R18,"Maarf: Data Analysis from Scratch (Excel, Power BI, Python) - Arabic",https://www.m3aarf.com/certificate/28940/%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1-video,S12,DA,beginner,ar,free_per_platform,Platform says courses are free; confirm on this course page. Review the content before recommending,,listing_page_only
+R19,"Maarf: How to Become a Data Analyst from Scratch (Excel, Power BI) - Arabic",https://www.m3aarf.com/lesson/616008-video,S12,DA,beginner,ar,free_per_platform,Platform says courses are free; confirm on this course page. Review the content before recommending,,listing_page_only
+R20,Maarf: Software Testing in Arabic,https://www.m3aarf.com/certificate/14638,S12,QA,beginner,ar,free_per_listing,Listing says free; confirm on the course page. Review the content before recommending,,listing_page_only
+R21,Maarf: UI Design Basics using Figma - Arabic,https://www.m3aarf.com/lesson/466768-video,S12,UX,beginner,ar,free_per_listing,Listing says free; confirm on the course page. Review the content before recommending,,listing_page_only
+R22,Maarf: UI/UX design basics for beginners - Arabic,https://www.m3aarf.com/certificate/20720/أساسيات-تصميم-واجهات-المستخدم-UI-UX-video,S12,UX,beginner,ar,free_per_listing,Listing says free; confirm on the course page. Review the content before recommending,,listing_page_only
+R23,"Maarf: DevOps basics (Docker, Kubernetes, Jenkins) - Arabic",https://www.m3aarf.com/lesson/460939-video,S12,DEVOPS,beginner,ar,free_per_platform,Platform says courses are free; confirm on this course page. Only 5 lessons; review the content before recommending,,listing_page_only
+R24,"Coddy.tech DevOps path: Linux, Git, Docker, SQL, Python (Arabic page)",https://coddy.tech/landing/ar/devops,S13,DEVOPS|BE|SEC,beginner,ar_page_only,free_per_provider_page,Coddy's page is in Arabic and says all courses are free. Confirm that the lessons themselves are in Arabic,,listing_page_only
