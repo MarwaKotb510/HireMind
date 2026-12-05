@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Shift Coach</title>
+
+<style>
+:root {
+  --navy: #172554;
+  --purple: #6554c0;
+  --lavender: #f0edff;
+  --bg: #f7f8fc;
+  --ink: #18213d;
+  --muted: #68718d;
+  --line: #e3e1f4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid orange;
+  outline-offset: 3px;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 245px minmax(0,1fr);
+  max-width: 1600px;
+  margin: auto;
+}
+
+.sidebar {
+  background: linear-gradient(160deg,#172554,#202d65 70%,#3d347e);
+  color: white;
+  padding: 26px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brand { padding: 4px 10px 18px; }
+
+.brand-mark {
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#a99cff,#6652c8);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.brand h1 { font-size: 21px; margin: 0; }
+.brand p { color: #c8c9e8; font-size: 13px; }
+
+.nav { display: grid; gap: 7px; }
+
+.nav button {
+  border: 0;
+  background: transparent;
+  color: #e8eaff;
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.nav button.active, .nav button:hover {
+  background: var(--purple);
+  color: white;
+}
+
+.sidebar-note {
+  margin-top: auto;
+  border: 1px solid #ffffff2b;
+  background: #ffffff12;
+  border-radius: 16px;
+  padding: 16px;
+  color: #e7e8ff;
+}
+
+.main { min-width: 0; padding: 22px 26px; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.topbar select, .topbar button {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  border-radius: 11px;
+  padding: 8px 12px;
+}
+
+.topbar .spacer { flex: 1; }
+
+.welcome {
+  background: linear-gradient(110deg,#eeebff,#faf9ff);
+  border: 1px solid #e5e0ff;
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.welcome h2 { margin: 0 0 5px; color: var(--navy); }
+.welcome p { margin: 0; color: #505b82; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 270px;
+  gap: 18px;
+  align-items: start;
+}
+
+.chat-panel, .side-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(35,39,91,.08);
+}
+
+.chat-panel {
+  padding: 20px;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #eeeefa;
+  padding-bottom: 15px;
+  margin-bottom: 17px;
+}
+
+.bot-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--lavender);
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  flex: none;
+}
+
+.chat-heading h3 { margin: 0; }
+.chat-heading p { margin: 2px 0; color: var(--muted); font-size: 13px; }
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  max-width: 88%;
+  align-items: flex-start;
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.bubble {
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: #f4f2ff;
+  border: 1px solid #e9e5ff;
+}
+
+.user .bubble { background: #e8edff; }
+.bubble p { margin: 0 0 8px; }
+.message-time { font-size: 11px; color: #8188a1; margin-top: 5px; }
+
+.quick-prompts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0 13px;
+}
+
+.quick-prompts button {
+  border: 1px solid #ded9fb;
+  background: #faf9ff;
+  color: #42368e;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.composer {
+  display: flex;
+  gap: 9px;
+  align-items: flex-end;
+  border: 1px solid #dedcf0;
+  border-radius: 16px;
+  padding: 9px;
+  background: white;
+}
+
+.composer textarea {
+  resize: vertical;
+  min-height: 46px;
+  max-height: 140px;
+  flex: 1;
+  border: 0;
+  padding: 10px;
+}
+
+.send, .voice {
+  border: 0;
+  background: var(--purple);
+  color: white;
+  border-radius: 12px;
+  min-width: 46px;
+  height: 46px;
+}
+
+.voice {
+  background: #eeeaff;
+  color: var(--purple);
+  border: 1px solid #ded9fb;
+}
+
+.right-column { display: grid; gap: 14px; }
+.side-card { padding: 16px; }
+.side-card h3 { margin: 0 0 12px; color: var(--navy); font-size: 15px; }
+.profile-name { font-weight: bold; font-size: 17px; }
+.muted { color: var(--muted); font-size: 13px; }
+
+.tag {
+  display: inline-block;
+  background: #efedff;
+  color: #4e40a6;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.field { display: grid; gap: 5px; margin-top: 12px; }
+.field label { font-size: 12px; color: var(--muted); }
+.field select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.progress-line {
+  height: 8px;
+  background: #eeedf7;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 9px 0;
+}
+
+.progress-line span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,var(--purple),#9a8bf0);
+}
+
+.action-list { display: grid; gap: 8px; }
+.action-list button {
+  background: #faf9ff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px;
+  text-align: left;
+  color: var(--navy);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.status { font-size: 12px; color: var(--muted); min-height: 18px; }
+.rtl { direction: rtl; }
+.large-text { font-size: 19px; }
+
+@media(max-width:1050px) {
+  .workspace { grid-template-columns: 1fr; }
+  .right-column { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:700px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { padding: 12px; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark { margin: 0; }
+  .nav { display: flex; overflow-x: auto; }
+  .sidebar-note { display: none; }
+  .main { padding: 14px; }
+  .workspace { gap: 12px; }
+  .chat-panel { padding: 13px; min-height: 560px; }
+  .message { max-width: 100%; }
+}
+
+@media(max-width:430px) {
+  .right-column { grid-template-columns: 1fr; }
+}
+/* Accessibility card */
+.accessibility-card {
+  border: 1px solid #d9d0ff;
+  background: linear-gradient(145deg, #fff, #f7f4ff);
+  border-radius: 18px;
+  padding: 17px;
+}
+
+.accessibility-card h3 {
+  color: #21136e;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.access-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin: 7px 0;
+  cursor: pointer;
+}
+
+.access-icon {
+  width: 27px;
+  text-align: center;
+  font-size: 20px;
+  color: #5734c7;
+  font-weight: bold;
+}
+
+.access-label {
+  flex: 1;
+  font-size: 13px;
+  color: #19134f;
+}
+
+/* Hide default checkbox */
+.access-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Switch */
+.switch {
+  width: 42px;
+  height: 23px;
+  background: #c9c6d9;
+  border-radius: 30px;
+  position: relative;
+  transition: .2s;
+  flex-shrink: 0;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: .2s;
+  box-shadow: 0 1px 3px #777;
+}
+
+.access-option input:checked + .switch {
+  background: #5938c9;
+}
+
+.access-option input:checked + .switch::before {
+  transform: translateX(19px);
+}
+
+.access-option input:focus-visible + .switch {
+  outline: 3px solid orange;
+  outline-offset: 3px;
+}
+
+.accessibility-card .muted {
+  font-size: 11px;
+  margin-top: 12px;
+}
+.welcome {
+  background: linear-gradient(
+    110deg,
+    #eee9ff,
+    #e4ddff,
+    #f5efff
+  );
+  border: 1px solid #ded4ff;
+  border-radius: 24px;
+  padding: 22px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.welcome-emoji {
+  font-size: 42px;
+}
+
+.welcome h2 {
+  color: #17105f;
+  font-size: 24px;
+  margin: 0 0 5px;
+}
+
+.welcome p {
+  color: #30266e;
+  margin: 0;
+  font-size: 15px;
+}
+.bot .bubble {
+  background: linear-gradient(135deg, #f5f1ff, #fff);
+  border: 1px solid #ddd3ff;
+  border-radius: 20px;
+  padding: 17px;
+  line-height: 1.8;
+}
+
+.bot .bubble strong {
+  color: #20136e;
+  font-size: 16px;
+}
+
+.bot .quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.bot .quick-prompts button {
+  background: #fff;
+  border: 1px solid #d3c5ff;
+  color: #33218f;
+  padding: 10px 13px;
+  border-radius: 25px;
+  box-shadow: 0 3px 8px #ddd7f5;
+}
+.accessibility-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #21136e;
+    font-size: 18px;
+}
+
+.accessibility-icon {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+
+}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+<div class="app" id="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <h1>Career Shift Coach</h1>
+        <p>PLAN · LEARN · GROW</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="active">⌂ Home</button>
+      <button>▤ Learning Path</button>
+      <button>▣ Career Options</button>
+      <button>↗ Resources</button>
+      <button>▥ My Progress</button>
+      <button>⚙ Settings</button>
+    </nav>
+
+    <div class="sidebar-note">
+      <strong>Your next chapter starts here.</strong>
+      Small steps. Real progress.
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <span class="spacer"></span>
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+      <button id="smallerText">A−</button>
+      <button id="largerText">A+</button>
+      <button id="contrastBtn">◐ Contrast</button>
+    </div>
+
+    <section class="welcome">
+  <div class="welcome-content">
+    <div class="welcome-emoji">✨</div>
+
+    <div>
+      <h2>
+        Hello! I'm your Career Shift Coach 💜
+      </h2>
+
+      <p>
+        Tell me about your background, goals, or any
+        question you have. I'm here to help!
+      </p>
+    </div>
+  </div>
+</section>
+
+    
+    <div class="workspace">
+
+      <section class="chat-panel">
+        <div class="chat-heading">
+          <div class="bot-avatar">🤖</div>
+          <div>
+            <h3>Career Shift Coach</h3>
+            <p>Your supportive career-learning assistant</p>
+          </div>
+        </div>
+
+       <div class="messages" id="messages" aria-live="polite" aria-relevant="additions">
+
+  <div class="message bot">
+    <div class="bot-avatar">🤖</div>
+
+    <div>
+      <div class="bubble">
+        <strong>
+          Hi! I'm here to help you with your career shift. 💪
+        </strong>
+
+        <p>You can choose what you need:</p>
+
+        <div class="quick-prompts">
+          <button data-prompt="Explore career options">
+            🧭 Explore Career Options
+          </button>
+
+          <button data-prompt="Create a learning plan">
+            🎓 Create a Learning Plan
+          </button>
+
+          <button data-prompt="Give me career advice">
+            📊 Get Career Advice
+          </button>
+
+          <button data-prompt="Track my progress">
+            📅 Track My Progress
+          </button>
+        </div>
+      </div>
+
+      <div class="message-time">
+        Career Shift Coach
+      </div>
+    </div>
+  </div>
+</div>
+
+        <div class="quick-prompts">
+          <button data-prompt="Explore career options for my background">Explore career options</button>
+          <button data-prompt="Create a realistic learning roadmap for me">Create a learning plan</button>
+          <button data-prompt="Compare two technology career paths">Compare career paths</button>
+          <button data-prompt="Show me trusted free learning resources">Find trusted resources</button>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <button class="voice" type="button" id="voiceBtn">🎙</button>
+          <textarea id="userInput" rows="1" placeholder="Write your message here…"></textarea>
+          <button class="send" type="submit">➤</button>
+        </form>
+
+        <div class="status" id="voiceStatus" role="status" aria-live="polite"></div>
+      </section>
+            <aside class="right-column">
+
+        <section class="side-card">
+          <h3>Learning Progress</h3>
+          <div class="muted">Your learning journey</div>
+          <div class="progress-line">
+            <span id="progressBar" style="width:0%"></span>
+          </div>
+          <strong id="progressValue">0%</strong>
+          <div class="muted">Keep going, one step at a time!</div>
+        </section>
+
+        <section class="side-card">
+          <h3>Quick Actions</h3>
+          <div class="action-list">
+            <button type="button" data-prompt="Help me discover the best technology career for my background">
+              ✦ Discover career paths
+            </button>
+            <button type="button" data-prompt="Build a weekly learning plan based on my available time">
+              ▤ Build my study plan
+            </button>
+            <button type="button" data-prompt="Recommend reliable free learning resources">
+              ↗ Find learning resources
+            </button>
+          </div>
+        </section>
+
+        <section class="side-card accessibility-card">
+  <h3 class="accessibility-title">
+    <img src="IMAGES/Analysis output 1.png"
+         alt=""
+         class="accessibility-icon">
+    Accessibility
+</h3>
+
+  <label class="access-option">
+    <span class="access-icon">🎙</span>
+    <span class="access-label">Voice Input</span>
+    <input type="checkbox" id="voiceToggle" checked>
+    <span class="switch"></span>
+  </label>
+
+  <label class="access-option">
+    <span class="access-icon">🎧</span>
+    <span class="access-label">Screen Reader Support</span>
+    <input type="checkbox" id="screenReaderToggle" checked>
+    <span class="switch"></span>
+  </label>
+
+  <label class="access-option">
+    <span class="access-icon">Aa</span>
+    <span class="access-label">Increase Text Size</span>
+    <input type="checkbox" id="largeToggle">
+    <span class="switch"></span>
+  </label>
+
+  <p class="muted" id="accessStatus" aria-live="polite">
+    Accessibility options are available.
+  </p>
+</section>
+
+        <section class="side-card">
+          <h3>A gentle reminder</h3>
+          <p class="muted">
+            You don't need to know everything today.
+            Consistency matters more than speed.
+          </p>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+</div>
+<script>
+const levels = {
+  beginner: {
+    goal: "Start with the fundamentals and build confidence step by step.",
+    message: "Welcome! 😊 No previous technical experience is needed. We can start with the basics, one small step at a time."
+  },
+
+  intermediate: {
+    goal: "Build on your existing skills with practical projects and a structured roadmap.",
+    message: "Welcome! Let's build on what you already know and turn it into practical career skills."
+  },
+
+  advanced: {
+    goal: "Focus on specialization, portfolio quality, and technical preparation.",
+    message: "Welcome! Let's focus on your target role, deepen your technical skills, and prepare for technical opportunities."
+  }
+};
+
+let currentLevel = "intermediate";
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("userInput");
+const language = document.getElementById("language");
+const app = document.getElementById("app");
+
+// Start the conversation (the user no longer picks an experience level)
+function selectLevel(level) {
+  currentLevel = level;
+
+  const selected = levels[level];
+
+  messages.innerHTML = "";
+
+  addMessage(selected.message, "bot");
+  addMessage(
+    "Tell me about your education, current work, and interests. We will find the right starting point for you.",
+    "bot"
+  );
+}
+
+// Add chat message
+function addMessage(text, sender = "bot") {
+  const row = document.createElement("div");
+
+  row.className = "message " +
+    (sender === "user" ? "user" : "bot");
+
+  if (sender === "bot") {
+    const avatar = document.createElement("div");
+    avatar.className = "bot-avatar";
+    avatar.textContent = "🤖";
+    row.appendChild(avatar);
+  }
+
+  const wrap = document.createElement("div");
+  const bubble = document.createElement("div");
+
+  bubble.className = "bubble";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+  paragraph.style.whiteSpace = "pre-wrap";
+
+  bubble.appendChild(paragraph);
+  wrap.appendChild(bubble);
+
+  const time = document.createElement("div");
+  time.className = "message-time";
+
+  time.textContent =
+    sender === "user" ? "You" : "Career Shift Coach";
+
+  wrap.appendChild(time);
+  row.appendChild(wrap);
+
+  messages.appendChild(row);
+
+  row.scrollIntoView({
+    behavior: "auto",
+    block: "nearest"
+  });
+}
+
+// Send message (Demo only)
+function sendMessage(text) {
+  if (!text.trim()) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  const sendButton = document.querySelector(".send");
+  sendButton.disabled = true;
+
+  setTimeout(function() {
+    const replies = {
+      beginner:
+        "Let's start step by step! 😊 Tell me about your background and interests. Then we can explore suitable technology careers and create a simple learning plan.",
+
+      intermediate:
+        "Great! Let's identify your current skills and target role. We can find skill gaps, build a practical roadmap, and choose projects for your portfolio.",
+
+      advanced:
+        "Excellent! Let's focus on your target specialization, advanced skills, portfolio projects, and technical interview preparation."
+    };
+
+    let reply = replies[currentLevel];
+
+    if (language.value === "ar") {
+      const arabicReplies = {
+        beginner:
+          "خلينا نبدأ خطوة خطوة 😊 احكيلي عن دراستك أو شغلك واهتماماتك، وبعدها نقدر نحدد أنسب مجال ليك ونعمل خطة تعلم بسيطة.",
+
+        intermediate:
+          "تمام! خلينا نحدد مهاراتك الحالية والوظيفة اللي مستهدفها، وبعدها نحدد المهارات الناقصة ونختار مشاريع عملية مناسبة.",
+
+        advanced:
+          "ممتاز! خلينا نركز على التخصص اللي مستهدفه، والمهارات المتقدمة، ومشاريع الـ Portfolio والاستعداد للمقابلات التقنية."
+      };
+
+      reply = arabicReplies[currentLevel];
+    }
+
+    addMessage(reply, "bot");
+
+    document.getElementById("voiceStatus").textContent =
+      language.value === "ar"
+      ? "هذه إجابة تجريبية للواجهة فقط."
+      : "Demo response — frontend preview only.";
+
+    sendButton.disabled = false;
+
+  }, 600);
+}
+
+// Submit chat
+document.getElementById("chatForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendMessage(input.value);
+  });
+
+// Quick prompts
+document.querySelectorAll("[data-prompt]")
+  .forEach(function(button) {
+    button.addEventListener("click", function() {
+      input.value = this.dataset.prompt;
+      input.focus();
+    });
+  });
+
+// Text size
+document.getElementById("largeToggle")
+  .addEventListener("change", function() {
+    app.classList.toggle("large-text", this.checked);
+  });
+
+document.getElementById("largerText")
+  .addEventListener("click", function() {
+    app.classList.add("large-text");
+    document.getElementById("largeToggle").checked = true;
+  });
+
+document.getElementById("smallerText")
+  .addEventListener("click", function() {
+    app.classList.remove("large-text");
+    document.getElementById("largeToggle").checked = false;
+  });
+
+// High contrast
+document.getElementById("contrastBtn")
+  .addEventListener("click", function() {
+    const enabled = this.dataset.enabled !== "true";
+
+    this.dataset.enabled = enabled;
+
+    document.body.style.filter =
+      enabled ? "contrast(1.3)" : "none";
+  });
+
+// Language switch
+language.addEventListener("change", function() {
+  const arabic = this.value === "ar";
+
+  document.documentElement.lang =
+    arabic ? "ar" : "en";
+
+  app.classList.toggle("rtl", arabic);
+
+  input.placeholder = arabic
+    ? "اكتب رسالتك هنا..."
+    : "Write your message here…";
+});
+
+// Voice input
+document.getElementById("voiceBtn")
+  .addEventListener("click", function() {
+
+    const SpeechRecognition =
+      window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
+
+    const status = document.getElementById("voiceStatus");
+
+    if (!SpeechRecognition) {
+      status.textContent =
+        "Voice input is not supported in this browser. Try Chrome.";
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang =
+      language.value === "ar" ? "ar-EG" : "en-US";
+
+    recognition.interimResults = false;
+
+    status.textContent = "Listening...";
+
+    recognition.onresult = function(event) {
+      input.value +=
+        (input.value ? " " : "") +
+        event.results[0][0].transcript;
+
+      status.textContent = "Voice input added. Press Send.";
+      input.focus();
+    };
+
+    recognition.onerror = function() {
+      status.textContent =
+        "Could not capture voice. Please try again.";
+    };
+
+    recognition.start();
+  });
+  // Voice Input accessibility toggle
+const voiceToggle = document.getElementById("voiceToggle");
+const voiceButton = document.getElementById("voiceBtn");
+
+voiceToggle.addEventListener("change", function() {
+  voiceButton.disabled = !this.checked;
+
+  document.getElementById("accessStatus").textContent =
+    this.checked
+      ? "Voice input is enabled."
+      : "Voice input is disabled.";
+});
+
+// Screen reader support
+const screenReaderToggle =
+  document.getElementById("screenReaderToggle");
+
+screenReaderToggle.addEventListener("change", function() {
+  messages.setAttribute(
+    "aria-live",
+    this.checked ? "polite" : "off"
+  );
+
+  document.getElementById("accessStatus").textContent =
+    this.checked
+      ? "Screen reader announcements are enabled."
+      : "Screen reader announcements are paused.";
+});
+
+// Increase text size
+document.getElementById("largeToggle")
+  .addEventListener("change", function() {
+    app.classList.toggle("large-text", this.checked);
+  });
+
+// Initial setup
+selectLevel("beginner");
+
+</script>
+<script src="theme.js"></script>
+<script src="backend-connect.js"></script>
+<script src="views.js"></script>
+</body>
+</html>

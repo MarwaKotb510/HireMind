@@ -1,0 +1,378 @@
+{
+  "version": "0.1",
+  "source_id": "S10",
+  "note": "All job descriptions are FICTIONAL, written by the team. Companies do not exist.",
+  "job_descriptions": [
+    {
+      "id": "JD-FE-1",
+      "track": "FE",
+      "title": "Junior Frontend Developer",
+      "company": "Nilebyte Studio (fictional)",
+      "must_have": [
+        "HTML and CSS",
+        "JavaScript basics",
+        "Git basics"
+      ],
+      "nice_to_have": [
+        "React basics",
+        "Responsive design"
+      ],
+      "summary": "Build and fix pages for client websites with a small team."
+    },
+    {
+      "id": "JD-FE-2",
+      "track": "FE",
+      "title": "Web Interface Trainee",
+      "company": "Delta Pixels (fictional)",
+      "must_have": [
+        "HTML and CSS",
+        "Attention to visual detail"
+      ],
+      "nice_to_have": [
+        "JavaScript",
+        "Accessibility awareness"
+      ],
+      "summary": "Turn design files into working pages under guidance."
+    },
+    {
+      "id": "JD-FE-3",
+      "track": "FE",
+      "title": "Junior React Developer",
+      "company": "Cairo Cart Labs (fictional)",
+      "must_have": [
+        "JavaScript",
+        "React basics",
+        "Calling APIs"
+      ],
+      "nice_to_have": [
+        "TypeScript",
+        "Testing basics"
+      ],
+      "summary": "Work on the shopping interface of an online store."
+    },
+    {
+      "id": "JD-BE-1",
+      "track": "BE",
+      "title": "Junior Python Backend Developer",
+      "company": "Sphinx Apps (fictional)",
+      "must_have": [
+        "Python",
+        "SQL",
+        "REST API basics",
+        "Git"
+      ],
+      "nice_to_have": [
+        "Docker basics",
+        "Testing"
+      ],
+      "summary": "Write and maintain APIs for a mobile app."
+    },
+    {
+      "id": "JD-BE-2",
+      "track": "BE",
+      "title": "Backend Trainee (Node.js)",
+      "company": "Red Sea Soft (fictional)",
+      "must_have": [
+        "JavaScript",
+        "Basic database knowledge",
+        "Git"
+      ],
+      "nice_to_have": [
+        "Express",
+        "Authentication basics"
+      ],
+      "summary": "Support the team building server features."
+    },
+    {
+      "id": "JD-BE-3",
+      "track": "BE",
+      "title": "Junior Java Developer",
+      "company": "Pharos Systems (fictional)",
+      "must_have": [
+        "Java basics",
+        "SQL",
+        "Problem solving"
+      ],
+      "nice_to_have": [
+        "Spring basics"
+      ],
+      "summary": "Develop internal business services."
+    },
+    {
+      "id": "JD-DA-1",
+      "track": "DA",
+      "title": "Junior Data Analyst",
+      "company": "Mediterra Retail (fictional)",
+      "must_have": [
+        "Excel",
+        "SQL basics",
+        "Clear written communication"
+      ],
+      "nice_to_have": [
+        "Power BI",
+        "Python and pandas"
+      ],
+      "summary": "Prepare weekly sales reports and dashboards."
+    },
+    {
+      "id": "JD-DA-2",
+      "track": "DA",
+      "title": "Operations Data Analyst",
+      "company": "Harbor Freight Co (fictional)",
+      "must_have": [
+        "Excel",
+        "Interest in operations data",
+        "SQL basics"
+      ],
+      "nice_to_have": [
+        "A BI tool"
+      ],
+      "summary": "Analyze delivery times and explain delays to managers."
+    },
+    {
+      "id": "JD-DA-3",
+      "track": "DA",
+      "title": "Reporting Analyst Trainee",
+      "company": "Oasis Insurance (fictional)",
+      "must_have": [
+        "Excel",
+        "Attention to detail",
+        "Basic statistics"
+      ],
+      "nice_to_have": [
+        "SQL",
+        "Dashboard tool"
+      ],
+      "summary": "Build monthly reports and check data quality."
+    },
+    {
+      "id": "JD-DS-1",
+      "track": "DS",
+      "title": "Junior Data Scientist",
+      "company": "Aswan Analytics (fictional)",
+      "must_have": [
+        "Python",
+        "Statistics",
+        "pandas",
+        "scikit-learn basics"
+      ],
+      "nice_to_have": [
+        "SQL",
+        "Clear model evaluation"
+      ],
+      "summary": "Build and test simple prediction models."
+    },
+    {
+      "id": "JD-DS-2",
+      "track": "DS",
+      "title": "Machine Learning Trainee",
+      "company": "Luxor AI Lab (fictional)",
+      "must_have": [
+        "Python",
+        "Linear algebra basics",
+        "Willingness to read papers"
+      ],
+      "nice_to_have": [
+        "Deep learning basics"
+      ],
+      "summary": "Support experiments for a research team."
+    },
+    {
+      "id": "JD-DS-3",
+      "track": "DS",
+      "title": "Junior Data Scientist (NLP)",
+      "company": "Siwa Language Tech (fictional)",
+      "must_have": [
+        "Python",
+        "Text processing basics",
+        "Statistics"
+      ],
+      "nice_to_have": [
+        "Arabic text experience"
+      ],
+      "summary": "Prepare text data and test classification models."
+    },
+    {
+      "id": "JD-QA-1",
+      "track": "QA",
+      "title": "Junior QA Tester",
+      "company": "Giza Games (fictional)",
+      "must_have": [
+        "Testing basics",
+        "Clear bug reports",
+        "Attention to detail"
+      ],
+      "nice_to_have": [
+        "Basic SQL"
+      ],
+      "summary": "Test new game builds and report bugs."
+    },
+    {
+      "id": "JD-QA-2",
+      "track": "QA",
+      "title": "QA Engineer Trainee",
+      "company": "Memphis Pay (fictional)",
+      "must_have": [
+        "Test case writing",
+        "API testing basics"
+      ],
+      "nice_to_have": [
+        "Python or JavaScript",
+        "Postman"
+      ],
+      "summary": "Test payment features before each release."
+    },
+    {
+      "id": "JD-QA-3",
+      "track": "QA",
+      "title": "Junior Test Automation Engineer",
+      "company": "Karnak Cloud (fictional)",
+      "must_have": [
+        "One scripting language",
+        "Testing fundamentals",
+        "Git"
+      ],
+      "nice_to_have": [
+        "Selenium or Playwright"
+      ],
+      "summary": "Automate repeated regression tests."
+    },
+    {
+      "id": "JD-SEC-1",
+      "track": "SEC",
+      "title": "Junior Security Analyst",
+      "company": "Anubis Defense (fictional)",
+      "must_have": [
+        "Networking basics",
+        "Linux command line",
+        "Careful reasoning"
+      ],
+      "nice_to_have": [
+        "Scripting",
+        "Security course exposure"
+      ],
+      "summary": "Monitor alerts and escalate suspicious activity."
+    },
+    {
+      "id": "JD-SEC-2",
+      "track": "SEC",
+      "title": "Application Security Trainee",
+      "company": "Horus Secure (fictional)",
+      "must_have": [
+        "Web basics",
+        "Knowledge of common web risks",
+        "Written reporting"
+      ],
+      "nice_to_have": [
+        "Python"
+      ],
+      "summary": "Help review applications for common weaknesses."
+    },
+    {
+      "id": "JD-SEC-3",
+      "track": "SEC",
+      "title": "SOC Intern",
+      "company": "Rosetta Net (fictional)",
+      "must_have": [
+        "Networking basics",
+        "Eagerness to learn"
+      ],
+      "nice_to_have": [
+        "Linux",
+        "Basic scripting"
+      ],
+      "summary": "Learn alert handling with a mentor."
+    },
+    {
+      "id": "JD-DEVOPS-1",
+      "track": "DEVOPS",
+      "title": "Junior DevOps Engineer",
+      "company": "Cedar Cloud (fictional)",
+      "must_have": [
+        "Linux",
+        "Git",
+        "Scripting",
+        "Docker basics"
+      ],
+      "nice_to_have": [
+        "CI/CD experience",
+        "One cloud platform"
+      ],
+      "summary": "Maintain build and deploy pipelines."
+    },
+    {
+      "id": "JD-DEVOPS-2",
+      "track": "DEVOPS",
+      "title": "Cloud Support Trainee",
+      "company": "Blue Nile Hosting (fictional)",
+      "must_have": [
+        "Linux basics",
+        "Networking basics"
+      ],
+      "nice_to_have": [
+        "Cloud fundamentals"
+      ],
+      "summary": "Help monitor and support hosted systems."
+    },
+    {
+      "id": "JD-DEVOPS-3",
+      "track": "DEVOPS",
+      "title": "Junior Site Reliability Trainee",
+      "company": "Sahara Streams (fictional)",
+      "must_have": [
+        "Linux",
+        "Scripting",
+        "Troubleshooting"
+      ],
+      "nice_to_have": [
+        "Docker",
+        "Monitoring tools"
+      ],
+      "summary": "Respond to incidents and improve reliability."
+    },
+    {
+      "id": "JD-UX-1",
+      "track": "UX",
+      "title": "Junior UI/UX Designer",
+      "company": "Palm Studio (fictional)",
+      "must_have": [
+        "Figma",
+        "Design basics",
+        "Explaining design decisions"
+      ],
+      "nice_to_have": [
+        "User research basics"
+      ],
+      "summary": "Design screens for a mobile app."
+    },
+    {
+      "id": "JD-UX-2",
+      "track": "UX",
+      "title": "UX Research Assistant",
+      "company": "Zamalek Labs (fictional)",
+      "must_have": [
+        "Interview and note-taking skills",
+        "Clear writing"
+      ],
+      "nice_to_have": [
+        "Figma"
+      ],
+      "summary": "Run user interviews and summarize findings."
+    },
+    {
+      "id": "JD-UX-3",
+      "track": "UX",
+      "title": "Product Designer Trainee",
+      "company": "Dahab Digital (fictional)",
+      "must_have": [
+        "Wireframing",
+        "Figma",
+        "Accessibility awareness"
+      ],
+      "nice_to_have": [
+        "Usability testing"
+      ],
+      "summary": "Create wireframes and test them with users."
+    }
+  ]
+}

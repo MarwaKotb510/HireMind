@@ -1,0 +1,186 @@
+{
+  "version": "0.1",
+  "source_id": "S09",
+  "note": "Team-written. A category maps the user's own words to a general skill. It is a possible skill, not proof.",
+  "evidence_levels": {
+    "demonstrated": "The user describes doing it, how often, and with a result or tool. Example: 'I build monthly stock reports in Excel with pivot tables.'",
+    "partially_demonstrated": "The user mentions doing it but gives no detail on depth, frequency, or result. Example: 'I use Excel every day.'",
+    "not_yet_evidenced": "Nothing in the user's text shows it. The bot must not assume it and should ask or treat it as a gap."
+  },
+  "categories": [
+    {
+      "id": "C1",
+      "name_en": "Data and number analysis",
+      "name_ar": "تحليل البيانات والأرقام",
+      "description": "Working with figures, tables, reports, or measurements to find patterns or answer questions.",
+      "example_phrases_en": [
+        "I use Excel every day",
+        "I track stock and prices",
+        "I prepare monthly reports"
+      ],
+      "example_phrases_ar": [
+        "بستخدم إكسل كل يوم",
+        "بتابع المخزون والأسعار",
+        "بعمل تقارير شهرية"
+      ],
+      "track_relevance": {
+        "DA": {
+          "relevance": "high",
+          "demand": "Cleaning, summarizing, and visualizing data is the daily core of the role."
+        },
+        "DS": {
+          "relevance": "high",
+          "demand": "Needs comfort with statistics and numeric reasoning before modeling."
+        },
+        "BE": {
+          "relevance": "medium",
+          "demand": "Helps with working on data, queries, and reports."
+        },
+        "QA": {
+          "relevance": "medium",
+          "demand": "Useful for checking data results and test coverage."
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "name_en": "Communication and documentation",
+      "name_ar": "التواصل والتوثيق",
+      "description": "Writing, explaining, and recording information clearly for other people.",
+      "example_phrases_en": [
+        "I write reports",
+        "I explain cases to clients",
+        "I prepare written summaries"
+      ],
+      "example_phrases_ar": [
+        "بكتب تقارير",
+        "بشرح الحالات للعملاء",
+        "بجهز ملخصات مكتوبة"
+      ],
+      "track_relevance": {
+        "DA": {
+          "relevance": "high",
+          "demand": "Findings must be explained to people who do not read data."
+        },
+        "QA": {
+          "relevance": "high",
+          "demand": "Clear bug reports and test case documentation are central."
+        },
+        "UX": {
+          "relevance": "high",
+          "demand": "Research findings and design decisions must be explained to a team."
+        },
+        "SEC": {
+          "relevance": "medium",
+          "demand": "Findings and incidents have to be reported clearly."
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "name_en": "Project and time management",
+      "name_ar": "إدارة المشاريع والوقت",
+      "description": "Planning tasks, handling schedules, and coordinating people or resources.",
+      "example_phrases_en": [
+        "I schedule shipments",
+        "I manage a team shift",
+        "I coordinate suppliers"
+      ],
+      "example_phrases_ar": [
+        "بنظم جداول الشحن",
+        "بدير وردية فريق",
+        "بنسق مع الموردين"
+      ],
+      "track_relevance": {
+        "DEVOPS": {
+          "relevance": "medium",
+          "demand": "Releases and deployments need planning and coordination."
+        },
+        "QA": {
+          "relevance": "medium",
+          "demand": "Test cycles follow release schedules."
+        },
+        "DA": {
+          "relevance": "medium",
+          "demand": "Reporting follows deadlines and recurring cycles."
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "name_en": "Problem solving and logic",
+      "name_ar": "حل المشكلات والمنطق",
+      "description": "Breaking a problem into steps, testing causes, and reasoning to a solution.",
+      "example_phrases_en": [
+        "I find why the numbers do not match",
+        "I troubleshoot issues",
+        "I wrote a small Python script"
+      ],
+      "example_phrases_ar": [
+        "بدور ليه الأرقام مش متطابقة",
+        "بحل المشاكل اللي بتظهر",
+        "كتبت سكريبت بايثون صغير"
+      ],
+      "track_relevance": {
+        "BE": {
+          "relevance": "high",
+          "demand": "Designing and debugging program logic is the daily work."
+        },
+        "SEC": {
+          "relevance": "high",
+          "demand": "Investigating how systems fail requires step-by-step reasoning."
+        },
+        "DEVOPS": {
+          "relevance": "high",
+          "demand": "Diagnosing failed builds and systems is routine."
+        },
+        "FE": {
+          "relevance": "medium",
+          "demand": "Debugging layout and behavior problems."
+        },
+        "DS": {
+          "relevance": "medium",
+          "demand": "Framing questions and testing model ideas."
+        }
+      }
+    },
+    {
+      "id": "C5",
+      "name_en": "Attention to detail",
+      "name_ar": "الدقة والاهتمام بالتفاصيل",
+      "description": "Noticing small errors, inconsistencies, and details that others miss.",
+      "example_phrases_en": [
+        "I review contracts line by line",
+        "I check invoices for errors",
+        "I count stock exactly"
+      ],
+      "example_phrases_ar": [
+        "براجع العقود سطر سطر",
+        "بتأكد من الفواتير",
+        "بجرد البضاعة بدقة"
+      ],
+      "track_relevance": {
+        "QA": {
+          "relevance": "high",
+          "demand": "Finding small defects before users do."
+        },
+        "SEC": {
+          "relevance": "high",
+          "demand": "Small configuration mistakes can create large risks."
+        },
+        "FE": {
+          "relevance": "high",
+          "demand": "Spacing, alignment, and browser differences."
+        },
+        "DA": {
+          "relevance": "medium",
+          "demand": "Spotting wrong or missing values in data."
+        },
+        "UX": {
+          "relevance": "medium",
+          "demand": "Noticing friction in user flows."
+        }
+      }
+    }
+  ]
+}
